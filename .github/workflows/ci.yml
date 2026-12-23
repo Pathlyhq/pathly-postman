@@ -23,3 +23,15 @@ jobs:
             python3 -m json.tool "$f" > /dev/null
             echo "$f: ok"
           done
+
+  # Every released version (manifest and vX.Y.Z tags) has its CHANGELOG.md section.
+  changelog:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: bash .github/scripts/check-changelog.sh
